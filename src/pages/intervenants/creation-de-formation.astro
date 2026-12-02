@@ -4,7 +4,7 @@
  * Page non reliée à la navigation du site (accès par lien direct) et exclue
  * des moteurs de recherche.
  */
-import DocumentLayout from '../../layouts/DocumentLayout.astro';
+import GuideIntervenant from '../../components/intervenants/GuideIntervenant.astro';
 
 const SOURCE_URL =
   'https://docs.superhuman.com/d/_dvClGsqXRcA/1-Creation-de-formation_suQ5JyfR';
@@ -39,157 +39,14 @@ const checklist = [
 ];
 ---
 
-<DocumentLayout
+<GuideIntervenant
   seoTitle="1. Création de formation — Réseau d'intervenants AI Discipline"
   seoDescription="Comment se déroule la création d'une formation avec AI Discipline, et la checklist pour vérifier que tes supports sont prêts avant la session."
-  eyebrow="Réseau d'intervenants"
   title="1. Création de formation"
   subtitle="Comment on travaille ensemble, et comment vérifier que tes supports sont prêts avant la session."
-  noindex
->
-  <article>
-    <h2>Comment se déroule la création</h2>
-    <ol class="steps">
-      {steps.map((step) => (
-        <li>
-          <strong class="step-title">{step.title}</strong>
-          <p>{step.body}</p>
-        </li>
-      ))}
-    </ol>
-  </article>
-
-  <article>
-    <h2>Checklist avant de finaliser</h2>
-    <ul class="checklist" role="list">
-      {checklist.map((item, i) => (
-        <li>
-          <label for={`check-${i + 1}`}>
-            <input type="checkbox" id={`check-${i + 1}`} name={`check-${i + 1}`} autocomplete="off" />
-            <span>{item}</span>
-          </label>
-        </li>
-      ))}
-    </ul>
-  </article>
-
-  <p class="source-link">
-    <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
-      Consulter la page source dans Superhuman Docs
-      <span class="sr-only">(nouvel onglet)</span>
-    </a>
-  </p>
-</DocumentLayout>
-
-<style>
-  /* Étapes : numéro en pastille, titre en évidence, texte juste en dessous. */
-  .steps {
-    margin-top: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    counter-reset: step;
-  }
-  .steps > li {
-    position: relative;
-    padding-left: 3rem;
-    counter-increment: step;
-  }
-  .steps > li::before {
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 9999px;
-    background: #ffd6ea; /* brand-100 */
-    color: #b10257; /* brand-700, contraste AA */
-    font-weight: 700;
-    font-size: 0.9375rem;
-  }
-  .step-title {
-    display: block;
-    line-height: 2rem;
-  }
-  .steps p {
-    margin-top: 0.25rem;
-  }
-
-  /* Checklist : ligne entière cliquable via le libellé. */
-  .checklist {
-    margin-top: 1.5rem;
-    gap: 0.75rem !important;
-  }
-  .checklist > li {
-    padding-left: 0 !important;
-  }
-  .checklist > li::before {
-    display: none;
-  }
-  .checklist label {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.875rem;
-    padding: 0.875rem 1rem;
-    border: 1px solid #e5e5ee;
-    border-radius: 1rem;
-    background: #fff;
-    cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s;
-  }
-  .checklist label:hover {
-    border-color: #feb1d7; /* brand-200 */
-  }
-  .checklist label:has(input:checked) {
-    border-color: #feb1d7;
-    background: #fff0f8; /* brand-50 */
-  }
-  .checklist label:has(input:focus-visible) {
-    outline: 3px solid #b10257;
-    outline-offset: 2px;
-  }
-  .checklist input {
-    flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-top: 0.25rem;
-    accent-color: #da026b; /* brand-600 */
-    cursor: pointer;
-  }
-  .checklist input:focus-visible {
-    outline: none;
-  }
-  .checklist span {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #4a4a5c;
-  }
-  .checklist label:has(input:checked) span {
-    color: #0f0f1a;
-  }
-
-  .source-link {
-    border-top: 1px solid #e5e5ee;
-    padding-top: 1.5rem;
-  }
-  .source-link a {
-    font-weight: 600;
-    color: #b10257 !important; /* brand-700 : contraste AA sur fond blanc */
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .source-link a:focus-visible {
-    outline: 3px solid #b10257;
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  @media print {
-    .checklist label {
-      break-inside: avoid;
-    }
-  }
-</style>
+  stepsTitle="Comment se déroule la création"
+  steps={steps}
+  checklistTitle="Checklist avant de finaliser"
+  checklist={checklist}
+  sourceUrl={SOURCE_URL}
+/>
