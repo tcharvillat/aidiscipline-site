@@ -1,0 +1,52 @@
+---
+/**
+ * Réseau d’intervenants — Création de formation.
+ * Page non reliée à la navigation du site (accès par lien direct) et exclue
+ * des moteurs de recherche.
+ */
+import GuideIntervenant from '../../components/intervenants/GuideIntervenant.astro';
+
+const SOURCE_URL =
+  'https://docs.superhuman.com/d/_dvClGsqXRcA/1-Creation-de-formation_suQ5JyfR';
+
+const steps = [
+  {
+    title: 'On cadre ensemble la formation.',
+    body: "Lors d'un point de brief, nous précisons le contexte, le public, les objectifs, la durée, le plan et les livrables attendus. Nous nous alignons sur un rétroplanning adapté à la formation : envoi des supports, retours et finalisation avant la session.",
+  },
+  {
+    title: 'Tu construis, on t’accompagne.',
+    body: 'Tu avances à partir du brief. Nous échangeons nos questions et retours en asynchrone. Tu peux demander des points supplémentaires si nécessaire.',
+  },
+  {
+    title: 'Tu nous transmets tes supports et ton voice over.',
+    body: "À la date convenue, tu nous envoies les slides avec leurs notes d'animation, les exemples et les exercices (consignes, durée et résultat attendu). Nous te faisons un retour sur l'ensemble avant la session.",
+  },
+  {
+    title: 'On finalise ensemble.',
+    body: 'Nous faisons une relecture pédagogique et regroupons les retours. Tu intègres les ajustements convenus.',
+  },
+];
+
+const checklist = [
+  "J'ai confirmé le contexte, le public, son niveau de départ et les objectifs de la formation.",
+  "J'ai préparé un déroulé avec l'objectif et la durée de chaque séquence, en m'appuyant sur les principes pédagogiques AI Discipline.",
+  "J'ai rédigé les slides et intégré les notes d'animation : messages clés, déroulement et transitions.",
+  "J'ai préparé des exemples concrets adaptés au public et intégré leur explication aux supports.",
+  "J'ai testé chaque exercice et précisé sa consigne, sa durée, le résultat attendu et les points à débriefer.",
+  "J'ai testé les outils et les accès nécessaires et préparé une solution de repli.",
+  "J'ai envoyé à AI Discipline les supports à la date convenue.",
+];
+---
+
+<GuideIntervenant
+  seoTitle="Création de formation — Réseau d'intervenants AI Discipline"
+  seoDescription="Comment se déroule la création d'une formation avec AI Discipline, et la checklist pour vérifier que tes supports sont prêts avant la session."
+  title="Création de formation"
+  subtitle="Comment on travaille ensemble, et comment vérifier que tes supports sont prêts avant la session."
+  stepsTitle="Comment se déroule la création"
+  steps={steps}
+  checklistTitle="Checklist avant de finaliser"
+  checklist={checklist}
+  sourceUrl={SOURCE_URL}
+/>
