@@ -11,6 +11,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/test-design') &&
         !page.includes('/maquettes/') &&
+        !page.includes('/intervenants/') &&
         !page.includes('/formation-ia/focused'),
     }),
   ],

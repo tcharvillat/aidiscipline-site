@@ -23,6 +23,8 @@ export interface Props {
   meta?: { label: string; value: string }[];
   /** Nom proposé pour le PDF généré (sans extension). Affiche le bouton de téléchargement. */
   pdfFileName?: string;
+  /** Exclut la page des moteurs de recherche (pages non reliées au site). */
+  noindex?: boolean;
 }
 
 const {
@@ -33,12 +35,13 @@ const {
   subtitle,
   meta = [],
   pdfFileName,
+  noindex = false,
 } = Astro.props;
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString().replace(/\/$/, '');
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription}>
+<BaseLayout title={seoTitle} description={seoDescription} noindex={noindex}>
   <Header />
 
   <main>
