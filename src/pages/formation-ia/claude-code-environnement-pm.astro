@@ -135,6 +135,52 @@ const evaluation = [
   "Chaque participant reçoit une attestation de compétences acquises et un certificat de réalisation ; une feuille d'émargement est signée matin et après-midi.",
 ];
 
+/** Avis d'anciens participants de la formation de Jules Boiteux sur Maven, cités tels quels. */
+const testimonials = [
+  {
+    quote:
+      "Merci à Jules pour cette formation, j'ai pu apprendre l'existence de features et cas d'usages que je n'avais pas en tête. J'en ai mis certains directement en application dans mon quotidien de PM, et maintenant utilisés par toute la team produit Wecasa !",
+    author: 'Emma',
+    role: 'Product Manager',
+    company: 'Wecasa',
+  },
+  {
+    quote:
+      "Formation solide sur Claude Code, bien pensée pour un profil PM non tech. Les fondamentaux posent un cadre clair avant d'attaquer les sujets plus avancés. Le module skills et serveurs MCP est particulièrement utile : connecter Claude aux outils du quotidien et ouvre de vraies perspectives d'automatisation, même sans compétences dev. La partie subagents et commandes custom, est très concrète. De bonnes clés pour mettre en place des tâches et structurer des workflows récurrents. Une formation dense mais bien rythmée, avec un bon équilibre théorie/pratique. Je la recommande à tout PM souhaitant devenir un PM augmenté !",
+    author: 'Elodie',
+    role: 'Product Manager',
+    company: 'Cegedim Insurance Solutions',
+  },
+  {
+    quote:
+      'Excellente formation, claire et pragmatique. De nombreux exemples concrets pour intégrer efficacement Claude Code dans mes activités de Product Management.',
+    author: 'Nicolas',
+    role: 'Head of Product',
+    company: 'Creacard',
+  },
+  {
+    quote:
+      'Une formation très concrète et orientée pratique, avec des cas d’usage directement applicables au quotidien d’un Product Manager. J’ai particulièrement apprécié le déroulé progressif de la formation, avec des exercices de mise en pratique dans mon environnement.',
+    author: 'Juliette',
+    role: 'Product Manager',
+    company: 'Wattsense',
+  },
+  {
+    quote:
+      "Excellente formation live de Claude Code pour PM avec Jules Boiteux! On passe du niveau débutant à confirmer pour l'utilisation de Claude Code pour nous assister en tant que PM. La formation est riche et très dense, c'est un accélérateur parfait pour être onboardé rapidement sur l'IA en tant que PM.",
+    author: 'Lucas',
+    role: 'Product Owner senior',
+    company: 'Freelance',
+  },
+  {
+    quote:
+      'Merci Jules pour le cours détaillé. Une super introduction pour apprendre et connaitre les différentes fonctionnalités de Claude Code',
+    author: 'Clément',
+    role: 'Head of Product',
+    company: 'Groupe Barrière',
+  },
+];
+
 const audienceText =
   "Cette formation s'adresse aux équipes produit qui veulent faire de Claude Code leur environnement de travail quotidien : de la feature request au ticket, en passant par la priorisation, la spec, le prototype et le partage des résultats. Le PM y gagne en autonomie face aux goulots d'étranglement tech, design et data, puis apprend à confier une partie du cycle à des agents. Les participants repartent avec un Claude Code configuré, au moins une skill reliée à leurs outils et une première automatisation.";
 
@@ -180,7 +226,7 @@ const courseSchema = {
   audienceHeading="Quelles équipes former ?"
   audienceText={audienceText}
   indicators={[]}
-  testimonials={[]}
+  testimonials={testimonials}
   modalities={modalities}
   pedagogy={pedagogy}
   evaluation={evaluation}
