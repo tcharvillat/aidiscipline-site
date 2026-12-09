@@ -2,9 +2,8 @@
 /**
  * Fiche de la formation « Faire de Claude Code son environnement de travail de PM »
  * (/formation-ia/claude-code-environnement-pm).
- * Source : fiche formation v0.1 du 2026-11-22
- * (40 Catalogue des formations / Faire de Claude Code son environnement de travail de PM / FICHE-FORMATION.md),
- * établie à partir du transcript de la session de référence.
+ * Source : documentation QUALIOPI v1.0 du 2026-12-09 (fiche formation, programme),
+ * formation animée par Jules Boiteux.
  *
  * Carte correspondante dans le catalogue : team-trainings.json (catégorie produit).
  * Remplace la fiche générique générée par [slug].astro pour cette formation.
@@ -16,63 +15,63 @@ const SLUG = 'claude-code-environnement-pm';
 
 const objectives = [
   {
-    title: 'Configurer et piloter Claude Code',
+    title: 'Configurer et piloter Claude Code en sécurité',
     body:
-      "régler les modes de permission, choisir le modèle et l'effort, gérer ses sessions et son contexte, rédiger son fichier CLAUDE.md et cadrer une tâche en mode plan.",
+      "choisir le modèle et l'effort, régler les modes de permission, gérer ses sessions et son contexte, rédiger son fichier CLAUDE.md et cadrer une tâche en mode plan.",
   },
   {
-    title: 'Connecter Claude Code à ses outils via MCP',
+    title: 'Créer des skills et les partager en équipe',
     body:
-      "relier Notion, Jira, Figma ou d'autres outils en maîtrisant les droits de lecture et d'écriture, et produire des artefacts partageables.",
+      'capitaliser ses savoir-faire de PM dans des skills précises et les partager en équipe sous forme de plugin.',
   },
   {
-    title: 'Créer et partager des skills',
+    title: 'Connecter Claude Code à ses outils produit via MCP',
     body:
-      'capitaliser ses savoir-faire de PM dans des skills précises, reliées à ses sources de données, et les partager en équipe sous forme de plugin.',
+      "relier Notion, Jira, Figma ou Slack en maîtrisant les droits de lecture et d'écriture, et produire des artefacts partageables.",
   },
   {
-    title: 'Automatiser ses workflows avec des agents',
+    title: 'Automatiser ses workflows produit avec des agents',
     body:
       'orchestrer des subagents par une commande personnalisée et la faire tourner en autonomie avec une routine.',
   },
 ];
 
-/** Programme : un bloc par objectif, dans l'ordre des trois séquences de la journée. */
+/** Programme : un bloc par séquence, dans l'ordre de la journée. */
 const modules = [
   {
     number: '01',
-    title: 'Configurer et piloter Claude Code',
+    title: 'Piloter Claude Code en sécurité',
     intro:
       "Prenez en main Claude Code sur une vraie base de code, en sécurité, et gardez la maîtrise de ce que fait l'IA.",
     points: [
-      "Import du code open source d'Excalidraw sur son poste et lancement en local",
-      "Modèles, effort et modes de permission : quel réglage pour quelle tâche",
-      'Sessions et contexte : /rewind, /resume, /fork, /compact, /clear',
-      'Fichier CLAUDE.md et mode plan : cadrer avant de construire',
+      "Import du code open source d'Excalidraw, Claude Code Desktop et terminal",
+      'Modèle (Haiku, Sonnet, Opus, Fable), effort et modes de permission',
+      'Git et /rewind, sessions et contexte, fichier CLAUDE.md, mode plan',
+      "Exercice : cadrer en mode plan une feature request d'Excalidraw, la faire construire et la tester",
     ],
   },
   {
     number: '02',
-    title: 'Connecter Claude Code à ses outils',
-    intro:
-      "Branchez Claude Code sur votre stack produit et partagez vos analyses sous une forme visuelle.",
-    points: [
-      'Connecteurs MCP natifs et personnalisés : Notion, Jira, Figma…',
-      "Permissions par outil : ce que l'agent peut lire, ce qu'il peut modifier",
-      'Travailler en fichiers locaux avant de publier dans ses outils',
-      'Artefacts : pages, documents et présentations partageables',
-    ],
-  },
-  {
-    number: '03',
     title: 'Créer et partager des skills',
     intro:
       "Transformez vos savoir-faire de PM en compétences réutilisables, que toute l'équipe peut appeler.",
     points: [
       "Anatomie d'une skill et rôle de sa description",
-      "Créer une skill à partir d'une conversation réussie",
+      'Niveaux de skills, marketplaces et plugins',
+      "Plugin d'équipe : partager ses skills en sécurité",
       "Priorisation RICE d'une feature request, avec un effort estimé depuis le code",
-      "Plugins et marketplaces : installer en sécurité, partager en équipe",
+    ],
+  },
+  {
+    number: '03',
+    title: 'Connecter ses outils via MCP',
+    intro:
+      "Branchez Claude Code sur votre stack produit et suivez une feature request jusqu'au ticket.",
+    points: [
+      'Connecteurs MCP : Notion, Jira, Figma, Slack…',
+      "Tools et permissions : ce que l'agent peut lire, ce qu'il peut modifier",
+      "Artefacts partageables et cycle de la feature request jusqu'au ticket",
+      'Exercice : connecter un à trois MCP et créer une ou deux skills reliées à une source',
     ],
   },
   {
@@ -81,55 +80,58 @@ const modules = [
     intro:
       "Confiez une partie du cycle de développement d'une fonctionnalité à des agents qui travaillent pendant que vous êtes en rendez-vous.",
     points: [
-      'Subagents : des experts au contexte isolé, qui travaillent en parallèle',
-      'Commandes personnalisées : orchestrer une veille concurrentielle publiée dans Notion',
-      'Routines : planifiées ou déclenchées par un événement, ordinateur éteint',
-      "Gouvernance d'équipe : responsable du plugin, droits d'accès, consommation",
+      'Dépôt GitHub privé et subagents qui travaillent en parallèle',
+      'Commandes personnalisées : une veille concurrentielle publiée dans Notion',
+      '/loop, routines planifiées ou déclenchées par un événement, Claude dans Slack',
+      'Exercice : créer et lancer une première routine',
     ],
   },
 ];
 
 const modalities = [
-  { label: 'Durée', value: '1 journée (7 heures)' },
-  { label: 'Format', value: "Présentiel dans vos locaux, jusqu'à 10 participants" },
+  {
+    label: 'Durée',
+    value: '1 journée (7 heures, de 9h30 à 17h30), ou deux demi-journées pour une même équipe',
+  },
+  { label: 'Format', value: "Présentiel dans vos locaux, jusqu'à 12 participants" },
   {
     label: 'Public',
     value:
-      'Product Managers, Product Owners, Product Designers et rôles produit qui veulent gagner en autonomie sur la data, le design et le code',
+      'Product Managers, Product Owners, Product Designers, responsables produit et autres rôles produit',
   },
   {
     label: 'Pré-requis',
     value:
-      "Usage régulier d'un assistant IA conversationnel ; aucune compétence en développement requise. Licence Claude donnant accès à Claude Code, droits d'installation sur le poste, compte GitHub et connecteurs autorisés par votre DSI : nous les vérifions avec vous avant la session.",
+      "Usage régulier d'un assistant IA conversationnel ; aucune compétence en développement requise. Licence Claude donnant accès à Claude Code (application Desktop installée), compte GitHub relié à Claude Code et connecteurs MCP autorisés par votre DSI : nous les vérifions avec vous avant la session. Les droits d'installation de Git et de Node.js sont utiles, sans être bloquants.",
   },
   {
     label: 'Intervenants',
-    value: "Un praticien de Claude Code du réseau AI Discipline, avec Tristan Charvillat en co-animation",
+    value: 'Jules Boiteux, ancien Product Manager SaaS B2B et fondateur de Vibe Coding Academy',
   },
   {
     label: 'Accessibilité',
     value:
       'Formation accessible aux personnes en situation de handicap. Contacter le référent handicap en amont.',
   },
-  { label: 'Tarif', value: 'à partir de 6 000 € HT en intra' },
+  { label: 'Tarif', value: "6 000 € HT par session intra, jusqu'à 12 participants" },
   {
     label: "Délai d'accès",
     value:
-      'Inscription par e-mail et appel préalable, au minimum 15 jours avant la session, le temps de préparer les postes avec votre DSI.',
+      'Inscription par e-mail et appel préalable, au minimum 15 jours avant la session, le temps de vérifier licences, comptes et connecteurs avec votre DSI.',
   },
 ];
 
 const pedagogy = [
   "Fil conducteur : chaque participant se met dans la peau d'un PM de l'application open source Excalidraw, dont le code est importé sur son poste, avec ses vraies feature requests.",
-  'Trois séquences, chacune suivie d’un exercice : construire une fonctionnalité en mode plan, créer une skill reliée à ses outils, lancer une première routine.',
-  "Les exercices s'appliquent ensuite à votre propre produit et à vos propres outils, quand votre environnement le permet.",
-  'Un document de ressources (prompts, commandes, connecteurs) et un plugin de skills de discovery sont remis aux participants.',
+  'Quatre séquences, une par objectif, et trois exercices dans la journée : construire une fonctionnalité en mode plan, créer une skill reliée à ses outils, lancer une première routine.',
+  "Les exercices s'appliquent ensuite à votre propre produit et à vos propres outils.",
+  'Un document de ressources et un plugin de skills sont remis aux participants.',
 ];
 
 const evaluation = [
-  'Un questionnaire de positionnement est envoyé avec la convocation pour mesurer le niveau de chacun sur Claude Code.',
+  'Un questionnaire de positionnement (attentes et niveau) est envoyé avec la convocation ; un tour de table ouvre la journée.',
   'Mise en pratique au cours de la journée sous forme d’exercices accompagnés par le formateur.',
-  'Un test de validation des acquis (QCM en ligne de 20 questions, 15 minutes) est réalisé en fin de journée ; il est réussi à partir de 16/20, avec une seconde chance dans les 3 jours.',
+  "Un test d'évaluation des acquis est réalisé en fin de journée : 12 questions à choix multiple (environ 10 minutes), 3 par objectif. Chaque compétence est acquise à partir de 2 bonnes réponses sur 3 ; le test est réussi quand les quatre compétences sont acquises, avec une seconde chance dans les 3 jours.",
   "Chaque participant reçoit une attestation de compétences acquises et un certificat de réalisation ; une feuille d'émargement est signée matin et après-midi.",
 ];
 
@@ -137,7 +139,7 @@ const audienceText =
   "Cette formation s'adresse aux équipes produit qui veulent faire de Claude Code leur environnement de travail quotidien : de la feature request au ticket, en passant par la priorisation, la spec, le prototype et le partage des résultats. Le PM y gagne en autonomie face aux goulots d'étranglement tech, design et data, puis apprend à confier une partie du cycle à des agents. Les participants repartent avec un Claude Code configuré, au moins une skill reliée à leurs outils et une première automatisation.";
 
 const seoDescription =
-  "Formation Claude Code pour Product Managers : 1 journée dans vos locaux pour configurer Claude Code, le connecter à Notion, Jira et Figma via MCP, créer des skills et automatiser vos workflows avec des agents. Éligible OPCO (Qualiopi).";
+  "Formation Claude Code pour Product Managers : 1 journée dans vos locaux pour piloter Claude Code en sécurité, créer des skills, le connecter à Notion, Jira et Figma via MCP et automatiser vos workflows avec des agents. Éligible OPCO (Qualiopi).";
 
 const courseSchema = {
   '@context': 'https://schema.org',
@@ -157,8 +159,6 @@ const courseSchema = {
   offers: {
     '@type': 'Offer',
     category: 'Paid',
-    price: 6000,
-    priceCurrency: 'EUR',
   },
   hasCourseInstance: {
     '@type': 'CourseInstance',
@@ -173,7 +173,7 @@ const courseSchema = {
   seoDescription={seoDescription}
   heading={TITLE}
   subheading="Programme de la journée"
-  lead="Pilotez tout le cycle de vie d'une fonctionnalité depuis Claude Code, puis confiez-en une partie à des agents. En une journée, vos PM configurent Claude Code, le connectent à leurs outils, capitalisent leurs savoir-faire dans des skills et lancent leurs premières automatisations."
+  lead="Pilotez le cycle produit depuis Claude Code, puis confiez-le à des agents. En une journée, vos PM configurent Claude Code en sécurité, capitalisent leurs savoir-faire dans des skills, le connectent à leurs outils et lancent leurs premières automatisations."
   modules={modules}
   objectives={objectives}
   courseSchema={courseSchema}
