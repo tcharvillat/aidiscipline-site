@@ -1,0 +1,52 @@
+---
+/**
+ * Réseau d’intervenants — Appropriation de formation.
+ * Page non reliée à la navigation du site (accès par lien direct) et exclue
+ * des moteurs de recherche.
+ */
+import GuideIntervenant from '../../components/intervenants/GuideIntervenant.astro';
+
+const SOURCE_URL =
+  'https://docs.superhuman.com/d/_dvClGsqXRcA/2-Appropriation-de-formation_su45Sdhb';
+
+const steps = [
+  {
+    title: 'Nous te transmettons tous les éléments liés à la formation.',
+    body: "Tu y retrouves les objectifs, le déroulé et les durées, les messages clés à conserver, ce que tu peux personnaliser et les supports à consulter : slides, guide d'animation et enregistrement ou transcript de référence (si disponible).",
+  },
+  {
+    title: 'On cadre ensemble ta préparation.',
+    body: "Lors d'un point de brief, nous précisons le contexte, le public, les adaptations utiles et les échéances.",
+  },
+  {
+    title: "Tu t'appropries la formation.",
+    body: "Tu parcours les supports, prépares tes exemples et testes les exercices. Tu nous partages ensuite tes notes d'animation, tes adaptations et tes questions.",
+  },
+  {
+    title: 'On prépare la première session ensemble.',
+    body: "Nous te faisons nos retours en asynchrone pour que tu puisses intégrer les ajustements avant d'animer. Tu peux demander un point supplémentaire si nécessaire.",
+  },
+];
+
+const checklist = [
+  "J'ai confirmé le contexte, le public, son niveau de départ et les objectifs de la formation.",
+  "J'ai consulté les slides, le guide d'animation et l'enregistrement ou le transcript de référence disponibles.",
+  "J'ai repris le déroulé et les durées. Je sais expliquer les messages clés et les transitions avec mes mots.",
+  "J'ai repéré les messages à conserver et ce que je peux personnaliser. J'ai préparé mes exemples pour ce public.",
+  "J'ai réalisé chaque exercice et préparé la consigne, le timing et les points à faire ressortir au débrief.",
+  "J'ai testé les outils, les démonstrations et les accès nécessaires. J'ai prévu une solution de repli.",
+  "J'ai envoyé à AI Discipline mes notes d'animation avec mes exemples, mes adaptations et mes questions à la date convenue.",
+];
+---
+
+<GuideIntervenant
+  seoTitle="Appropriation de formation — Réseau d'intervenants AI Discipline"
+  seoDescription="Reprendre une formation AI Discipline existante : ce que tu dois conserver, ce que tu peux personnaliser et ce que tu dois vérifier avant ta première session."
+  title="Appropriation de formation"
+  subtitle="Ce que tu dois conserver, ce que tu peux personnaliser et ce que tu dois vérifier avant d'animer ta première session."
+  stepsTitle="Comment se déroule la prise en main"
+  steps={steps}
+  checklistTitle="Checklist avant la première session"
+  checklist={checklist}
+  sourceUrl={SOURCE_URL}
+/>

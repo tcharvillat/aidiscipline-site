@@ -1,0 +1,233 @@
+---
+/**
+ * Fiche de la formation « Faire de Claude Code son environnement de travail de PM »
+ * (/formation-ia/claude-code-environnement-pm).
+ * Source : documentation QUALIOPI v1.0 du 2026-12-09 (fiche formation, programme),
+ * formation animée par Jules Boiteux.
+ *
+ * Carte correspondante dans le catalogue : team-trainings.json (catégorie produit).
+ * Remplace la fiche générique générée par [slug].astro pour cette formation.
+ */
+import TrainingDayLayout from '../../layouts/TrainingDayLayout.astro';
+
+const TITLE = 'Faire de Claude Code son environnement de travail de PM';
+const SLUG = 'claude-code-environnement-pm';
+
+const objectives = [
+  {
+    title: 'Configurer et piloter Claude Code en sécurité',
+    body:
+      "choisir le modèle et l'effort, régler les modes de permission, gérer ses sessions et son contexte, rédiger son fichier CLAUDE.md et cadrer une tâche en mode plan.",
+  },
+  {
+    title: 'Créer des skills et les partager en équipe',
+    body:
+      'capitaliser ses savoir-faire de PM dans des skills précises et les partager en équipe sous forme de plugin.',
+  },
+  {
+    title: 'Connecter Claude Code à ses outils produit via MCP',
+    body:
+      "relier Notion, Jira, Figma ou Slack en maîtrisant les droits de lecture et d'écriture, et produire des artefacts partageables.",
+  },
+  {
+    title: 'Automatiser ses workflows produit avec des agents',
+    body:
+      'orchestrer des subagents par une commande personnalisée et la faire tourner en autonomie avec une routine.',
+  },
+];
+
+/** Programme : un bloc par séquence, dans l'ordre de la journée. */
+const modules = [
+  {
+    number: '01',
+    title: 'Piloter Claude Code en sécurité',
+    intro:
+      "Prenez en main Claude Code sur une vraie base de code, en sécurité, et gardez la maîtrise de ce que fait l'IA.",
+    points: [
+      "Import du code open source d'Excalidraw, Claude Code Desktop et terminal",
+      'Modèle (Haiku, Sonnet, Opus, Fable), effort et modes de permission',
+      'Git et /rewind, sessions et contexte, fichier CLAUDE.md, mode plan',
+      "Exercice : cadrer en mode plan une feature request d'Excalidraw, la faire construire et la tester",
+    ],
+  },
+  {
+    number: '02',
+    title: 'Créer et partager des skills',
+    intro:
+      "Transformez vos savoir-faire de PM en compétences réutilisables, que toute l'équipe peut appeler.",
+    points: [
+      "Anatomie d'une skill et rôle de sa description",
+      'Niveaux de skills, marketplaces et plugins',
+      "Plugin d'équipe : partager ses skills en sécurité",
+      "Priorisation RICE d'une feature request, avec un effort estimé depuis le code",
+    ],
+  },
+  {
+    number: '03',
+    title: 'Connecter ses outils via MCP',
+    intro:
+      "Branchez Claude Code sur votre stack produit et suivez une feature request jusqu'au ticket.",
+    points: [
+      'Connecteurs MCP : Notion, Jira, Figma, Slack…',
+      "Tools et permissions : ce que l'agent peut lire, ce qu'il peut modifier",
+      "Artefacts partageables et cycle de la feature request jusqu'au ticket",
+      'Exercice : connecter un à trois MCP et créer une ou deux skills reliées à une source',
+    ],
+  },
+  {
+    number: '04',
+    title: 'Automatiser avec des agents',
+    intro:
+      "Confiez une partie du cycle de développement d'une fonctionnalité à des agents qui travaillent pendant que vous êtes en rendez-vous.",
+    points: [
+      'Dépôt GitHub privé et subagents qui travaillent en parallèle',
+      'Commandes personnalisées : une veille concurrentielle publiée dans Notion',
+      '/loop, routines planifiées ou déclenchées par un événement, Claude dans Slack',
+      'Exercice : créer et lancer une première routine',
+    ],
+  },
+];
+
+const modalities = [
+  {
+    label: 'Durée',
+    value: '1 journée (7 heures, de 9h30 à 17h30), ou deux demi-journées pour une même équipe',
+  },
+  { label: 'Format', value: "Présentiel dans vos locaux, jusqu'à 12 participants" },
+  {
+    label: 'Public',
+    value:
+      'Product Managers, Product Owners, Product Designers, responsables produit et autres rôles produit',
+  },
+  {
+    label: 'Pré-requis',
+    value:
+      "Usage régulier d'un assistant IA conversationnel ; aucune compétence en développement requise. Licence Claude donnant accès à Claude Code (application Desktop installée), compte GitHub relié à Claude Code et connecteurs MCP autorisés par votre DSI : nous les vérifions avec vous avant la session. Les droits d'installation de Git et de Node.js sont utiles, sans être bloquants.",
+  },
+  {
+    label: 'Intervenants',
+    value: 'Jules Boiteux, ancien Product Manager SaaS B2B et fondateur de Vibe Coding Academy',
+  },
+  {
+    label: 'Accessibilité',
+    value:
+      'Formation accessible aux personnes en situation de handicap. Contacter le référent handicap en amont.',
+  },
+  { label: 'Tarif', value: 'Sur devis' },
+  {
+    label: "Délai d'accès",
+    value:
+      'Inscription par e-mail et appel préalable, au minimum 15 jours avant la session, le temps de vérifier licences, comptes et connecteurs avec votre DSI.',
+  },
+];
+
+const pedagogy = [
+  "Fil conducteur : chaque participant se met dans la peau d'un PM de l'application open source Excalidraw, dont le code est importé sur son poste, avec ses vraies feature requests.",
+  'Quatre séquences, une par objectif, et trois exercices dans la journée : construire une fonctionnalité en mode plan, créer une skill reliée à ses outils, lancer une première routine.',
+  "Les exercices s'appliquent ensuite à votre propre produit et à vos propres outils.",
+  'Un document de ressources et un plugin de skills sont remis aux participants.',
+];
+
+const evaluation = [
+  'Un questionnaire de positionnement (attentes et niveau) est envoyé avec la convocation ; un tour de table ouvre la journée.',
+  'Mise en pratique au cours de la journée sous forme d’exercices accompagnés par le formateur.',
+  "Un test d'évaluation des acquis est réalisé en fin de journée : 12 questions à choix multiple (environ 10 minutes), 3 par objectif. Chaque compétence est acquise à partir de 2 bonnes réponses sur 3 ; le test est réussi quand les quatre compétences sont acquises, avec une seconde chance dans les 3 jours.",
+  "Chaque participant reçoit une attestation de compétences acquises et un certificat de réalisation ; une feuille d'émargement est signée matin et après-midi.",
+];
+
+/** Avis d'anciens participants de la formation de Jules Boiteux sur Maven, cités tels quels. */
+const testimonials = [
+  {
+    quote:
+      "Formation solide sur Claude Code, bien pensée pour un profil PM non tech. Les fondamentaux posent un cadre clair avant d'attaquer les sujets plus avancés. Le module skills et serveurs MCP est particulièrement utile : connecter Claude aux outils du quotidien et ouvre de vraies perspectives d'automatisation, même sans compétences dev. La partie subagents et commandes custom, est très concrète. De bonnes clés pour mettre en place des tâches et structurer des workflows récurrents. Une formation dense mais bien rythmée, avec un bon équilibre théorie/pratique. Je la recommande à tout PM souhaitant devenir un PM augmenté !",
+    author: 'Elodie',
+    role: 'Product Manager',
+    company: 'Cegedim Insurance Solutions',
+  },
+  {
+    quote:
+      'Excellente formation, claire et pragmatique. De nombreux exemples concrets pour intégrer efficacement Claude Code dans mes activités de Product Management.',
+    author: 'Nicolas',
+    role: 'Head of Product',
+    company: 'Creacard',
+  },
+  {
+    quote:
+      'Une formation très concrète et orientée pratique, avec des cas d’usage directement applicables au quotidien d’un Product Manager. J’ai particulièrement apprécié le déroulé progressif de la formation, avec des exercices de mise en pratique dans mon environnement.',
+    author: 'Juliette',
+    role: 'Product Manager',
+    company: 'Wattsense',
+  },
+  {
+    quote:
+      "Top ! Permet à la fois de poser un cadre théorique et de mettre en application via des premiers cas d'usage concrets. Bref, des bases solides pour se lancer et/ou accélérer.",
+    author: 'Albéric',
+    role: 'Product Manager',
+    company: 'Freelance - Mozza',
+  },
+  {
+    quote:
+      'Formation courte mais intense ! On en ressort avec des éléments concrets applicables et une boîte à outils prêts à utiliser dès maintenant.',
+    author: 'Léo',
+    role: 'Group PM',
+    company: '',
+  },
+  {
+    quote:
+      'Formation complète et essentielle pour mettre à profit ce que tout ce que nous permet Claude Code !',
+    author: 'Coralie',
+    role: 'Senior Product Manager',
+    company: '',
+  },
+];
+
+const audienceText =
+  "Cette formation s'adresse aux équipes produit qui veulent faire de Claude Code leur environnement de travail quotidien : de la feature request au ticket, en passant par la priorisation, la spec, le prototype et le partage des résultats. Le PM y gagne en autonomie face aux goulots d'étranglement tech, design et data, puis apprend à confier une partie du cycle à des agents. Les participants repartent avec un Claude Code configuré, au moins une skill reliée à leurs outils et une première automatisation.";
+
+const seoDescription =
+  "Formation Claude Code pour Product Managers : 1 journée dans vos locaux pour piloter Claude Code en sécurité, créer des skills, le connecter à Notion, Jira et Figma via MCP et automatiser vos workflows avec des agents. Éligible OPCO (Qualiopi).";
+
+const courseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: `${TITLE} — Formation en entreprise`,
+  description: seoDescription,
+  url: `https://www.aidiscipline.com/formation-ia/${SLUG}`,
+  provider: {
+    '@type': 'Organization',
+    name: 'AI Discipline',
+    sameAs: 'https://www.aidiscipline.com',
+  },
+  teaches: objectives.map((o) => o.title),
+  coursePrerequisites:
+    "Usage régulier d'un assistant IA conversationnel ; licence Claude donnant accès à Claude Code",
+  availableLanguage: 'fr',
+  offers: {
+    '@type': 'Offer',
+    category: 'Paid',
+  },
+  hasCourseInstance: {
+    '@type': 'CourseInstance',
+    courseMode: 'Onsite',
+    courseWorkload: 'PT7H',
+  },
+};
+---
+
+<TrainingDayLayout
+  seoTitle="Formation Claude Code pour Product Managers — AI Discipline"
+  seoDescription={seoDescription}
+  heading={TITLE}
+  subheading="Programme de la journée"
+  lead="Pilotez le cycle produit depuis Claude Code, puis confiez-le à des agents. En une journée, vos PM configurent Claude Code en sécurité, capitalisent leurs savoir-faire dans des skills, le connectent à leurs outils et lancent leurs premières automatisations."
+  modules={modules}
+  objectives={objectives}
+  courseSchema={courseSchema}
+  audienceHeading="Quelles équipes former ?"
+  audienceText={audienceText}
+  indicators={[]}
+  testimonials={testimonials}
+  modalities={modalities}
+  pedagogy={pedagogy}
+  evaluation={evaluation}
+/>
