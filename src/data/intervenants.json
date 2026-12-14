@@ -66,6 +66,18 @@
           "attachment": true
         },
         {
+          "label": "Extrait Kbis de moins de 3 mois ou avis de situation Insee",
+          "detail": "L'avis de situation Insee si vous êtes micro-entrepreneur, l'extrait Kbis dans les autres cas.",
+          "required": true,
+          "attachment": true
+        },
+        {
+          "label": "Attestation d'assurance responsabilité civile professionnelle",
+          "detail": "En cours de validité.",
+          "required": true,
+          "attachment": true
+        },
+        {
           "label": "RIB",
           "detail": "Au nom de votre entreprise, pour le règlement de vos factures.",
           "required": true,
